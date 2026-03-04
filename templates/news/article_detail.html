@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ article.title }}</h1>
+<p>Автор: {{ article.author.username }}</p>
+<p>Дата: {{ article.created_at|date:"d.m.Y H:i" }}</p>
+<hr>
+<div>
+    {{ article.content|linebreaks }}
+</div>
+<a href="{% url 'article_list' %}">Назад к списку</a>
+{% endblock %}

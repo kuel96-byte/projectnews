@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        {% if user.is_authenticated %}
+            <!-- Пользователь залогинен -->
+            <a href="{% url 'profile' %}">Профиль</a>
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <!-- Гость -->
+            <a href="{% url 'login' %}">Вход</a>
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+
+    <!-- Контент страницы -->
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
