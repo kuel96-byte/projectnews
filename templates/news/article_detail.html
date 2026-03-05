@@ -1,5 +1,8 @@
 {% extends 'base.html' %}
-
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/article_detail.css' %}">
+{% endblock %}
 {% block content %}
 <h1>{{ article.title }}</h1>
 <p>Автор: {{ article.author.username }}</p>
@@ -7,6 +10,10 @@
 <hr>
 <div>
     {{ article.content|linebreaks }}
+</div>
+<div class="actions">
+<a href="{% url 'article_delete' article.id %}"
+   onclick="return confirm('Удалить статью?')">Удалить</a>
 </div>
 <a href="{% url 'article_list' %}">Назад к списку</a>
 {% endblock %}

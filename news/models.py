@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.db import models
 
 class Article(models.Model):
-    title = models.CharField(max_length=25, verbose_name="Название статьи")
+    title = models.CharField(max_length=50, verbose_name="Название статьи")
     content = models.TextField(verbose_name="Текст статьи")
     author = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата публикации")

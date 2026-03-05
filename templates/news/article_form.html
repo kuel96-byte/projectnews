@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block title %}
 	Создание статей
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/article_form.css' %}">
 {% endblock %}
 {% block content %}
     <form method="post">

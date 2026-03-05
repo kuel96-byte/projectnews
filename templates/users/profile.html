@@ -1,12 +1,30 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Профиль
 {% endblock %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
 {% block content %}
-    <h1>Профиль пользователя</h1>
-    <p>Имя пользователя: {{ user.username }}</p>
-    <p>Email: {{ user.email }}</p>
-    <a href="{% url 'article_create' %}">Добавить статью</a
+<div class="profile-container">
+    <div class="profile-header">
+        <h1>{{ user.username }}</h1>
+        <span class="badge">Автор</span>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>На сайте с:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+        <p><strong>Всего статей:</strong> {{ user.articles.count }}</p>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'article_create' %}" class="btn">➕ Добавить статью</a>
+        <a href="{% url 'my_articles' %}" class="btn btn-secondary">📋 Мои статьи</a>
+    </div>
+</div>
 {% endblock %}

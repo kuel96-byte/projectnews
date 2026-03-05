@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/article_confirm_delete.css' %}">
+{% endblock %}
+{% block content %}
+    <h1>Удаление статьи</h1>
+    <p>Вы уверены, что хотите удалить статью "{{ article.title }}"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Да, удалить</button>
+        <a href="{% url 'article_detail' article.id %}">Отмена</a>
+    </form>
+{% endblock %}

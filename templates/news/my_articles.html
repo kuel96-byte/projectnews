@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Мои статьи
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/my_articles.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>Мои статьи</h1>
+
+    {% if articles %}
+        <div class="articles-list">
+            {% for article in articles %}
+                <div class="article-preview">
+                    <h2>
+                        <a href="{% url 'article_detail' article.id %}">
+                            {{ article.title }}
+                        </a>
+                    </h2>
+                    <p class="meta">
+                        Дата: {{ article.created_at|date:"d.m.Y H:i" }}
+                    </p>
+                    <p class="preview">
+                        {{ article.content|truncatewords:20 }}
+                    </p>
+                    <div class="actions">
+                        <a href="{% url 'article_delete' article.id %}"
+                           onclick="return confirm('Удалить статью?')">Удалить</a>
+                    </div>
+                    <hr>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>У вас пока нет статей.</p>
+        <a href="{% url 'article_create' %}">Написать первую статью</a>
+    {% endif %}
+{% endblock %}

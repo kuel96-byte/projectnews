@@ -1,0 +1,65 @@
+/* static/css/base.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+}
+
+/* Навигация */
+nav {
+    background: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+nav a:hover {
+    background: #f0f2f5;
+}
+
+/* Специальный стиль для кнопки выхода */
+.logout-btn {
+    background: #dc3545;
+    color: white !important;
+}
+
+.logout-btn:hover {
+    background: #c82333 !important;
+}
+
+/* Стили для имени пользователя */
+.nav-right a:first-child {
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Контейнер для контента */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
